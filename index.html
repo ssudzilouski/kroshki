@@ -782,7 +782,7 @@ function refresh(){
 // No IP or device data is sent. The key below is Supabase's public "publishable" key: row-level security on the
 // server lets it only add rows to kroshki_snaps and read them, so it is safe to ship in the page.
 var BOARD={url:"https://pczrainoavvjpgqokdpi.supabase.co",key:"sb_publishable_Ae7pZo_hExm1rsq-RMi56w_41Ev-mC3",table:"kroshki_snaps",best:"kroshki_best"};
-var LOC=window.location||{},GAME_VER="1.0",SID=newId(),sessT=0,sentT=-999,devUsed=/^(localhost|127\.|\[::1\])/.test(LOC.hostname||"");
+var LOC=window.location||{},GAME_VER="1.0",SID=newId(),sessT=0,sentT=-999,devUsed=/^(localhost|127\.|\[::1\])/.test(LOC.hostname||"")||/[?&]dev\b/.test(LOC.search||"");
 var boardOk=!!(window.fetch&&BOARD.url&&BOARD.key)&&/^https?:$/.test(LOC.protocol||"");
 function bHead(extra){var h={apikey:BOARD.key,"Content-Type":"application/json"};if(BOARD.key.indexOf("sb_")!==0)h.Authorization="Bearer "+BOARD.key;for(var k in extra||{})h[k]=extra[k];return h;}
 function num(v){v=Number(v);return isFinite(v)?Math.max(0,Math.min(1e300,v)):0;}
